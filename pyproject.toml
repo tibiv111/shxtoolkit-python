@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]   # 77 reads the licence expression below; it runs on Python 3.9 or later
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shxtoolkit"
+dynamic = ["version"]
+description = "Reads AutoCAD .shx fonts and measures glyphs and text the way AutoCAD 2026 does."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MPL-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Tibor Váncza" }]
+keywords = ["AutoCAD", "SHX", "font", "text", "extents", "CAD"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Homepage = "https://github.com/tibiv111/shxtoolkit-python"
+Issues = "https://github.com/tibiv111/shxtoolkit-python/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "shxtoolkit.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["shxtoolkit*"]
+
+[tool.setuptools.package-data]
+shxtoolkit = ["codepages/*.bin"]
